@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conecta Empleo: plataforma accesible de empleabilidad, comparación de ofertas laborales y rutas de aprendizaje profesional en Perú.">
+  <title>Conecta Empleo | Conecta tu talento con nuevas oportunidades</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Encabezado común -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#buscar" class="brand" aria-label="Conecta Empleo - Ir a Buscar empleo">
+        <svg class="brand-logo" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#132C48"></rect>
+          <circle cx="15" cy="20" r="6.5" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          <circle cx="25" cy="20" r="6.5" stroke="#00A89A" stroke-width="2.5"></circle>
+          <path d="M19.5 16.5C21 18.2 21 21.8 19.5 23.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Conecta Empleo</span>
+          <span class="brand-slogan">Conecta tu talento con nuevas oportunidades</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="btn-text-size" class="btn-accessibility" aria-pressed="false" title="Aumentar tamaño de texto para facilitar la lectura">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 19L10 5L16 19"></path>
+            <path d="M6.5 14H13.5"></path>
+            <path d="M18 9V15"></path>
+            <path d="M15 12H21"></path>
+          </svg>
+          <span>Texto grande</span>
+        </button>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú de navegación">
+          <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li>
+            <a href="#buscar" class="nav-link is-active" data-route="buscar" aria-current="page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <span>Buscar empleo</span>
+            </a>
+          </li>
+          <li>
+            <a href="#comparar" class="nav-link" data-route="comparar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="7" height="16" rx="1.5"></rect>
+                <rect x="14" y="4" width="7" height="16" rx="1.5"></rect>
+              </svg>
+              <span>Comparar ofertas</span>
+            </a>
+          </li>
+          <li>
+            <a href="#aprendizaje" class="nav-link" data-route="aprendizaje">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3L2 8L12 13L22 8L12 3Z"></path>
+                <path d="M6 10.5V16.5C6 18 8.7 19.5 12 19.5C15.3 19.5 18 18 18 16.5V10.5"></path>
+              </svg>
+              <span>Cambiar de sector</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Región accesible para notificaciones de estado -->
+  <div id="live-status" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="contenido-principal" class="site-main" tabindex="-1">
+
+    <!-- =======================================================
+         PANTALLA 1: BUSCAR EMPLEO (ESTUDIANTES Y RECIÉN EGRESADOS)
+         ======================================================= -->
+    <section id="buscar" class="view-section is-visible" aria-labelledby="titulo-buscar">
+      <div class="container">
+        <div class="section-intro">
+          <h1 id="titulo-buscar">Encuentra tu primera oportunidad</h1>
+          <p class="section-subtitle">Explora prácticas y puestos junior verificados en Perú. Revisa los requisitos antes de postular, guarda tus convocatorias favoritas y controla tus envíos.</p>
+        </div>
+
+        <!-- Barra de búsqueda y filtros -->
+        <form id="job-search-form" class="filter-panel" aria-label="Filtros de búsqueda de empleo">
+          <div class="filter-grid">
+            <div class="form-group form-group-wide">
+              <label for="search-keyword">Puesto o empresa</label>
+              <input type="search" id="search-keyword" placeholder="Ej. análisis de datos, UX/UI, desarrollo web..." autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="filter-area">Área profesional</label>
+              <select id="filter-area">
+                <option value="">Todas las áreas</option>
+                <option value="Datos">Datos</option>
+                <option value="Tecnología">Tecnología</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Recursos Humanos">Recursos Humanos</option>
+                <option value="Administración">Administración</option>
+                <option value="Diseño">Diseño</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-modality">Modalidad</label>
+              <select id="filter-modality">
+                <option value="">Todas</option>
+                <option value="Remota">Remota</option>
+                <option value="Híbrida">Híbrida</option>
+                <option value="Presencial">Presencial</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-location">Ubicación</label>
+              <select id="filter-location">
+                <option value="">Todas</option>
+                <option value="Lima">Lima</option>
+                <option value="Arequipa">Arequipa</option>
+                <option value="Trujillo">Trujillo</option>
+                <option value="Perú (Remoto)">Perú (Remoto)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-experience">Experiencia requerida</label>
+              <select id="filter-experience">
+                <option value="">Cualquiera</option>
+                <option value="Sin experiencia">Sin experiencia</option>
+                <option value="0 a 6 meses">0 a 6 meses</option>
+                <option value="6 a 12 meses">6 a 12 meses</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <div class="filter-buttons">
+              <button type="submit" class="btn btn-primary">Buscar</button>
+              <button type="button" id="btn-clear-filters" class="btn btn-outline">Limpiar filtros</button>
+            </div>
+            <p id="results-count" class="results-count" aria-live="polite">Mostrando 6 ofertas encontradas</p>
+          </div>
+        </form>
+
+        <!-- Pestañas: Ofertas, Mis guardadas, Mis postulaciones -->
+        <div class="tabs-bar" role="tablist" aria-label="Secciones de búsqueda de empleo">
+          <button type="button" role="tab" id="tab-ofertas" class="tab-btn is-active" aria-selected="true" aria-controls="panel-ofertas">
+            Ofertas <span id="badge-ofertas" class="count-badge">6</span>
+          </button>
+          <button type="button" role="tab" id="tab-guardadas" class="tab-btn" aria-selected="false" aria-controls="panel-guardadas">
+            Mis guardadas <span id="badge-guardadas" class="count-badge">0</span>
+          </button>
+          <button type="button" role="tab" id="tab-postulaciones" class="tab-btn" aria-selected="false" aria-controls="panel-postulaciones">
+            Mis postulaciones <span id="badge-postulaciones" class="count-badge">0</span>
+          </button>
+        </div>
+
+        <!-- Layout de dos columnas: Contenido principal + Panel lateral IA -->
+        <div class="workspace-grid">
+          <div class="workspace-main">
+            <!-- Panel 1: Ofertas -->
+            <div id="panel-ofertas" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-ofertas">
+              <div id="jobs-list" class="cards-stack"></div>
+            </div>
+
+            <!-- Panel 2: Mis guardadas -->
+            <div id="panel-guardadas" class="tab-panel" role="tabpanel" aria-labelledby="tab-guardadas" hidden>
+              <div class="subpanel-header">
+                <h2>Mis guardadas</h2>
+                <p id="saved-summary" class="muted-text">0 ofertas guardadas</p>
+              </div>
+              <div id="saved-jobs-list" class="cards-stack"></div>
+            </div>
+
+            <!-- Panel 3: Mis postulaciones -->
+            <div id="panel-postulaciones" class="tab-panel" role="tabpanel" aria-labelledby="tab-postulaciones" hidden>
+              <div class="subpanel-header">
+                <h2>Mis postulaciones</h2>
+                <p class="muted-text">Registro local de tus envíos simulados para evitar postulaciones duplicadas.</p>
+              </div>
+              <div id="applied-jobs-list" class="cards-stack"></div>
+            </div>
+          </div>
+
+          <!-- Panel lateral derecho: IA Simulada 1 -->
+          <aside class="ai-panel" aria-labelledby="ai-rec-title">
+            <div class="ai-header">
+              <div class="ai-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"></path>
+                </svg>
+                <span>Asistencia automatizada</span>
+              </div>
+              <h2 id="ai-rec-title" class="ai-title">Recomendaciones personalizadas · IA simulada</h2>
+              <p class="ai-note">Sugerencias generadas con reglas locales según tus preferencias. Tú decides qué ofertas explorar.</p>
+            </div>
+
+            <!-- Editor de preferencias -->
+            <div id="ai-prefs-editor" class="ai-prefs-box">
+              <fieldset class="fieldset-compact">
+                <legend>Intereses profesionales</legend>
+                <div id="ai-interests-group" class="chip-selector"></div>
+              </fieldset>
+
+              <fieldset class="fieldset-compact">
+                <legend>Habilidades actuales</legend>
+                <div id="ai-skills-group" class="chip-selector"></div>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="ai-modality-pref">Modalidad preferida</label>
+                <select id="ai-modality-pref">
+                  <option value="Cualquiera">Cualquiera</option>
+                  <option value="Remota">Remota</option>
+                  <option value="Híbrida">Híbrida</option>
+                  <option value="Presencial">Presencial</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Resultado de recomendación -->
+            <div id="ai-rec-output" class="ai-result-container" aria-live="polite"></div>
+
+            <div class="ai-footer-actions">
+              <button type="button" id="btn-ai-toggle-prefs" class="btn btn-outline btn-sm">Modificar preferencias</button>
+              <button type="button" id="btn-ai-see-all" class="btn btn-secondary btn-sm">Ver todas las ofertas</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PANTALLA 2: COMPARAR OFERTAS (PROFESIONALES CON EXPERIENCIA)
+         ======================================================= -->
+    <section id="comparar" class="view-section" aria-labelledby="titulo-comparar" hidden>
+      <div class="container">
+        <div class="section-intro">
+          <h1 id="titulo-comparar">Compara y elige tu próxima oportunidad</h1>
+          <p class="section-subtitle">Evalúa dos ofertas laborales lado a lado en remuneración, modalidad, beneficios y proyección profesional, y haz seguimiento claro a tus procesos activos.</p>
+        </div>
+
+        <!-- Selectores de ofertas -->
+        <div class="compare-selectors-card">
+          <div class="compare-selectors-grid">
+            <div class="form-group">
+              <label for="select-offer-a">Oferta A</label>
+              <select id="select-offer-a"></select>
+            </div>
+            <div class="compare-vs" aria-hidden="true">VS</div>
+            <div class="form-group">
+              <label for="select-offer-b">Oferta B</label>
+              <select id="select-offer-b"></select>
+            </div>
+          </div>
+          <p id="compare-choice-banner" class="choice-banner" hidden></p>
+        </div>
+
+        <!-- Layout de dos columnas: Tabla comparativa + Asistente IA -->
+        <div class="workspace-grid">
+          <div class="workspace-main">
+            <div class="card table-card">
+              <div class="card-header-row">
+                <h2>Tabla comparativa</h2>
+                <div class="compare-req-actions">
+                  <button type="button" id="btn-req-a" class="btn btn-outline btn-sm">Ver requisitos Oferta A</button>
+                  <button type="button" id="btn-req-b" class="btn btn-outline btn-sm">Ver requisitos Oferta B</button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="comparison-table" aria-label="Comparación entre Oferta A y Oferta B">
+                  <thead>
+                    <tr>
+                      <th scope="col">Criterio</th>
+                      <th scope="col" id="th-offer-a">Oferta A</th>
+                      <th scope="col" id="th-offer-b">Oferta B</th>
+                    </tr>
+                  </thead>
+                  <tbody id="comparison-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="manual-decision-bar">
+                <span class="muted-text">Decisión manual:</span>
+                <div class="manual-decision-buttons">
+                  <button type="button" id="btn-choose-a" class="btn btn-primary btn-sm">Seleccionar Oferta A</button>
+                  <button type="button" id="btn-choose-b" class="btn btn-secondary btn-sm">Seleccionar Oferta B</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel lateral: IA Simulada 2 -->
+          <aside class="ai-panel" aria-labelledby="ai-comp-title">
+            <div class="ai-header">
+              <div class="ai-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"></path>
+                </svg>
+                <span>Asistencia automatizada</span>
+              </div>
+              <h2 id="ai-comp-title" class="ai-title">Asistente de comparación · IA simulada</h2>
+              <p class="ai-note">Elige qué criterio pesa más para ti. La recomendación es orientativa; la decisión final es tuya.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="compare-priority">Tu prioridad principal</label>
+              <select id="compare-priority">
+                <option value="remuneracion">Mayor remuneración</option>
+                <option value="remoto">Trabajo remoto</option>
+                <option value="beneficios">Mejores beneficios</option>
+                <option value="crecimiento">Crecimiento profesional</option>
+                <option value="cercania">Cercanía geográfica</option>
+              </select>
+            </div>
+
+            <div id="ai-compare-output" class="ai-result-container" aria-live="polite"></div>
+
+            <div class="ai-footer-actions">
+              <button type="button" id="btn-change-priority" class="btn btn-outline btn-sm">Cambiar prioridad</button>
+              <button type="button" id="btn-compare-explain" class="btn btn-outline btn-sm">Ver explicación</button>
+              <button type="button" id="btn-compare-dismiss" class="btn btn-ghost btn-sm">Descartar sugerencia</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Sección inferior: Seguimiento de postulaciones -->
+        <section class="tracking-section" aria-labelledby="titulo-seguimiento">
+          <div class="subpanel-header">
+            <h2 id="titulo-seguimiento">Seguimiento de postulaciones</h2>
+            <p class="muted-text">Visualiza la etapa exacta de tus procesos activos y el siguiente paso previsto.</p>
+          </div>
+          <div id="tracking-list" class="tracking-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PANTALLA 3: CAMBIAR DE SECTOR (TRANSICIÓN PROFESIONAL)
+         ======================================================= -->
+    <section id="aprendizaje" class="view-section" aria-labelledby="titulo-aprendizaje" hidden>
+      <div class="container">
+        <div class="section-intro">
+          <h1 id="titulo-aprendizaje">Descubre nuevas oportunidades profesionales</h1>
+          <p class="section-subtitle">Selecciona tus habilidades actuales, identifica puestos compatibles en otros sectores, revisa tus brechas formativas y arma tu ruta de aprendizaje.</p>
+        </div>
+
+        <!-- Selector de habilidades y sector -->
+        <div class="card skills-selector-card" id="skills-selector-box">
+          <div class="skills-top-row">
+            <div>
+              <h2>1. Tus habilidades actuales</h2>
+              <p class="muted-text">Marca las competencias que ya manejas para calcular tu compatibilidad real.</p>
+            </div>
+            <div class="form-group sector-select-group">
+              <label for="sector-filter">Filtrar por sector profesional</label>
+              <select id="sector-filter">
+                <option value="">Todos los sectores</option>
+                <option value="Negocios y Comercial">Negocios y Comercial</option>
+                <option value="Tecnología y Datos">Tecnología y Datos</option>
+                <option value="Diseño y Producto">Diseño y Producto</option>
+                <option value="Marketing y Comunicación">Marketing y Comunicación</option>
+                <option value="Operaciones y Proyectos">Operaciones y Proyectos</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="skills-checkbox-grid" class="chip-selector chip-selector-lg" role="group" aria-label="Selector de habilidades actuales"></div>
+        </div>
+
+        <!-- Layout de dos columnas: Puestos, Brechas y Cursos + Orientador IA -->
+        <div class="workspace-grid">
+          <div class="workspace-main">
+            <!-- Puestos compatibles -->
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h2>2. Puestos compatibles y análisis de brechas</h2>
+                  <p class="muted-text">Elige un puesto objetivo para ver qué habilidades tienes y cuáles necesitas reforzar.</p>
+                </div>
+                <div class="form-group target-role-group">
+                  <label for="select-target-role">Puesto objetivo</label>
+                  <select id="select-target-role"></select>
+                </div>
+              </div>
+
+              <div id="compatible-roles-list" class="roles-mini-grid"></div>
+
+              <!-- Panel de brechas -->
+              <div id="gap-analysis-panel" class="gap-panel" aria-live="polite"></div>
+            </div>
+
+            <!-- Cursos recomendados -->
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h2>3. Cursos, certificaciones y mentorías recomendadas</h2>
+                  <p id="courses-subtitle" class="muted-text">Programas alineados con tus competencias pendientes.</p>
+                </div>
+              </div>
+              <div id="recommended-courses-list" class="courses-grid"></div>
+            </div>
+
+            <!-- Mi ruta de aprendizaje -->
+            <section class="card learning-path-card" aria-labelledby="titulo-mi-ruta">
+              <div class="card-header-row">
+                <div>
+                  <h2 id="titulo-mi-ruta">Mi ruta de aprendizaje</h2>
+                  <p id="path-progress-text" class="muted-text">0 de 0 cursos completados (0%)</p>
+                </div>
+              </div>
+              <div class="progress-track" role="progressbar" id="path-progress-bar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de Mi ruta de aprendizaje">
+                <div class="progress-fill" id="path-progress-fill" style="width: 0%;"></div>
+              </div>
+              <div id="my-learning-path-list" class="cards-stack"></div>
+            </section>
+          </div>
+
+          <!-- Panel lateral: IA Simulada 3 -->
+          <aside class="ai-panel" aria-labelledby="ai-career-title">
+            <div class="ai-header">
+              <div class="ai-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"></path>
+                </svg>
+                <span>Asistencia automatizada</span>
+              </div>
+              <h2 id="ai-career-title" class="ai-title">Orientador profesional · IA simulada</h2>
+              <p class="ai-note">Recomendación local basada en tus habilidades marcadas y las brechas detectadas.</p>
+            </div>
+
+            <div id="ai-career-output" class="ai-result-container" aria-live="polite"></div>
+
+            <div class="ai-footer-actions">
+              <button type="button" id="btn-career-accept" class="btn btn-primary btn-sm">Aceptar recomendación</button>
+              <button type="button" id="btn-career-explain" class="btn btn-outline btn-sm">Ver explicación</button>
+              <button type="button" id="btn-career-edit-skills" class="btn btn-outline btn-sm">Modificar habilidades</button>
+              <button type="button" id="btn-career-explore" class="btn btn-secondary btn-sm">Explorar otros puestos</button>
+              <button type="button" id="btn-career-dismiss" class="btn btn-ghost btn-sm">Descartar sugerencia</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Conecta Empleo</strong> · Conecta tu talento con nuevas oportunidades.
+      </div>
+      <p class="footer-note">Plataforma de demostración interactiva (Perú · S/). Todos los datos, postulaciones y recomendaciones de IA son simulaciones locales guardadas en tu navegador.</p>
+    </div>
+  </footer>
+
+  <!-- =======================================================
+       MODAL GENÉRICO DE DETALLES (OFERTAS, REQUISITOS, CURSOS, PROCESOS)
+       ======================================================= -->
+  <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="detail-modal-title">Detalles</h2>
+        <button type="button" class="modal-close" data-close-modal="detail-modal" aria-label="Cerrar ventana">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="modal-body"></div>
+      <div id="detail-modal-footer" class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="detail-modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       MODAL DE POSTULACIÓN CON REVISIÓN PREVIA Y VALIDACIÓN
+       ======================================================= -->
+  <div id="apply-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="apply-modal-title">Postular a la oferta</h2>
+        <button type="button" class="modal-close" data-close-modal="apply-modal" aria-label="Cancelar y cerrar formulario">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="apply-job-summary" class="apply-job-banner"></div>
+
+        <!-- Paso 1: Formulario -->
+        <form id="apply-form" novalidate>
+          <div class="apply-requirements-box">
+            <h3>Requisitos indispensables del puesto</h3>
+            <ul id="apply-mandatory-list" class="clean-list"></ul>
+          </div>
+
+          <div class="form-group">
+            <label for="applicant-name">Nombre completo <span aria-hidden="true">*</span></label>
+            <input type="text" id="applicant-name" required placeholder="Ej. Camila Torres Salazar" autocomplete="name">
+            <span id="error-applicant-name" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="applicant-email">Correo electrónico <span aria-hidden="true">*</span></label>
+            <input type="email" id="applicant-email" required placeholder="Ej. camila.torres@ejemplo.pe" autocomplete="email">
+            <span id="error-applicant-email" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="applicant-cv">Currículum de ejemplo (simulación local) <span aria-hidden="true">*</span></label>
+            <select id="applicant-cv" required>
+              <option value="">Selecciona un documento de demostración</option>
+              <option value="CV_Estudiante_Demo_2026.pdf">CV_Estudiante_Demo_2026.pdf (Perfil académico y proyectos)</option>
+              <option value="CV_Egresado_Practicas_2026.pdf">CV_Egresado_Practicas_2026.pdf (Perfil recién egresado)</option>
+              <option value="CV_Portafolio_Digital_2026.pdf">CV_Portafolio_Digital_2026.pdf (Incluye enlace a portafolio)</option>
+            </select>
+            <span id="error-applicant-cv" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="privacy-notice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2L4 5V11C4 16.5 7.4 21.4 12 23C16.6 21.4 20 16.5 20 11V5L12 2Z"></path>
+            </svg>
+            <div>
+              <strong>Privacidad y destino de tus datos:</strong>
+              <p id="apply-privacy-text"></p>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="applicant-confirm" required>
+            <label for="applicant-confirm">Confirmo que revisé los requisitos indispensables y autorizo el registro simulado de esta postulación.</label>
+          </div>
+          <span id="error-applicant-confirm" class="field-error" role="alert"></span>
+
+          <div class="modal-footer modal-footer-inline">
+            <button type="button" class="btn btn-outline" data-close-modal="apply-modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Revisar antes de confirmar</button>
+          </div>
+        </form>
+
+        <!-- Paso 2: Revisión previa -->
+        <div id="apply-review-step" hidden>
+          <div class="review-box">
+            <h3>Revisa tu información antes de enviar</h3>
+            <dl id="apply-review-summary" class="review-dl"></dl>
+          </div>
+          <div class="modal-footer modal-footer-inline">
+            <button type="button" id="btn-apply-back" class="btn btn-outline">Volver a editar</button>
+            <button type="button" id="btn-apply-confirm" class="btn btn-primary">Confirmar postulación</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
